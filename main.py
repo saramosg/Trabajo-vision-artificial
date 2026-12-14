@@ -8,8 +8,13 @@ vive en `core/` (procesamiento) y `ui/` (pantallas).
 Uso:
     python main.py
 """
+
 import sys
 from pathlib import Path
+
+# TensorFlow ANTES de PySide6: al revés, en Windows la inferencia se cuelga
+# dentro de tf.data (conflicto de DLL/OpenMP entre TF y Qt).
+import tensorflow  # noqa: F401
 
 from PySide6.QtWidgets import QApplication
 

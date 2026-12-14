@@ -7,6 +7,7 @@ con matplotlib (modulo 2) y el recorte usa `VistaRecorte` (QGraphicsView)
 en `ui/ventana_recorte.py`; las versiones QPainter anteriores viven en
 `requisitos.md` como referencia.
 """
+
 import numpy as np
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap, QImage, QPainter
@@ -26,15 +27,15 @@ def a_pixmap(imagen) -> QPixmap:
     alto, ancho = imagen.shape[:2]
     if imagen.ndim == 2:
         return QPixmap.fromImage(
-            QImage(imagen.data, ancho, alto, ancho,
-                   QImage.Format_Grayscale8).copy())
+            QImage(imagen.data, ancho, alto, ancho, QImage.Format_Grayscale8).copy()
+        )
     if imagen.shape[2] == 4:
         return QPixmap.fromImage(
-            QImage(imagen.data, ancho, alto, ancho * 4,
-                   QImage.Format_RGBA8888).copy())
+            QImage(imagen.data, ancho, alto, ancho * 4, QImage.Format_RGBA8888).copy()
+        )
     return QPixmap.fromImage(
-        QImage(imagen.data, ancho, alto, ancho * 3,
-               QImage.Format_RGB888).copy())
+        QImage(imagen.data, ancho, alto, ancho * 3, QImage.Format_RGB888).copy()
+    )
 
 
 # --------------------------------------------------------------------------
@@ -45,7 +46,7 @@ class ProporcionImagen(QLabel):
 
     def __init__(self, razon, size_minimo, parent=None):
         super().__init__(parent)
-        self.razon = razon                     # (ancho, alto) del Figma
+        self.razon = razon  # (ancho, alto) del Figma
         self._original = QPixmap()
         self._ajustada = QPixmap()
         self.setMinimumSize(*size_minimo)
@@ -59,17 +60,21 @@ class ProporcionImagen(QLabel):
 
     def _recalcular(self):
         if self._original.isNull():
+            self._ajustada = QPixmap()
             return
         if self.width() <= 0 or self.height() <= 0:
             return
         if self._original.width() <= 0 or self._original.height() <= 0:
             return
-        escala = min(self.width() / self._original.width(),
-                     self.height() / self._original.height())
+        escala = min(
+            self.width() / self._original.width(),
+            self.height() / self._original.height(),
+        )
         ancho = max(1, round(self._original.width() * escala))
         alto = max(1, round(self._original.height() * escala))
         self._ajustada = self._original.scaled(
-            ancho, alto, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            ancho, alto, Qt.KeepAspectRatio, Qt.SmoothTransformation
+        )
 
     def resizeEvent(self, evento):
         super().resizeEvent(evento)

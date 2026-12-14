@@ -28,6 +28,7 @@ from ui.ventana_rgb import VentanaRGB
 from ui.ventana_ycm import VentanaYCM
 from ui.ventana_histograma import VentanaHistograma
 from ui.ventana_recorte import VentanaRecorte
+from ui.ventana_analisis import VentanaAnalisis
 
 PANTALLAS_CANALES = ("rgb", "ycm")
 CLASES_DE_TEXTO = (QLineEdit, QAbstractSpinBox, QPlainTextEdit, QTextEdit)
@@ -82,6 +83,11 @@ class PantallaPreprocesado(QWidget):
                                   alto=tokens.BTN_ALTO)
         self.boton_modelo.clicked.connect(self.alternar_modelo)
 
+        self.boton_analizar = boton("Analizar", "primario",
+                                    tokens.BTN_ANCHO, tokens.BTN_ALTO)
+        self.boton_analizar.clicked.connect(
+            lambda: self.ventana.mostrar("analisis"))
+
         self.boton_fondo = boton("Quitar fondo", ancho=tokens.BTN_ANCHO,
                                  alto=tokens.BTN_ALTO)
         self.boton_fondo.clicked.connect(self.alternar_fondo)
@@ -113,6 +119,7 @@ class PantallaPreprocesado(QWidget):
         fila_modelo.addWidget(etiqueta_modelo, alignment=Qt.AlignVCenter)
         fila_modelo.addWidget(self.boton_modelo, alignment=Qt.AlignVCenter)
         derecha.addLayout(fila_modelo)
+        derecha.addWidget(self.boton_analizar, alignment=Qt.AlignHCenter)
         derecha.addWidget(self.boton_fondo, alignment=Qt.AlignHCenter)
         derecha.addWidget(self.boton_canales, alignment=Qt.AlignHCenter)
         derecha.addWidget(self.boton_recorte, alignment=Qt.AlignHCenter)
@@ -125,8 +132,8 @@ class PantallaPreprocesado(QWidget):
         envolver_en_scroll(self, raiz)
 
     def _habilitar(self, activo):
-        for b in (self.boton_modelo, self.boton_fondo, self.boton_canales,
-                  self.boton_recorte):
+        for b in (self.boton_modelo, self.boton_analizar, self.boton_fondo,
+                  self.boton_canales, self.boton_recorte):
             b.setEnabled(activo)
 
     def elegir_imagen(self):
@@ -203,6 +210,7 @@ class VentanaPrincipal(QMainWindow):
             "ycm": VentanaYCM(self),
             "histograma": VentanaHistograma(self),
             "recorte": VentanaRecorte(self),
+            "analisis": VentanaAnalisis(self),
         }
         for p in self.paginas.values():
             self.stack.addWidget(p)

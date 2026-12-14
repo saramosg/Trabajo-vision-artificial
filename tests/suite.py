@@ -25,6 +25,8 @@ TODAS = [
     ("6) Bordes: canny/sobel/laplaciano + relleno (NumPy + OpenCV)", "test_bordes.py"),
     ("7) Relleno por clics del histograma (offscreen)", "test_relleno.py"),
     ("8) Pantalla de recorte: scroll y atajos (offscreen)", "test_recorte_ui.py"),
+    ("9) Clasificador: entrada 0-255 (NumPy)", "test_clasificador.py"),
+    ("10) Análisis: botón, navegación y resultados (offscreen)", "test_analisis_ui.py"),
 ]
 
 # El reporte se lee en la consola del evaluador: los acentos tienen que
