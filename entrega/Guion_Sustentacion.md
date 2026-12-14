@@ -29,39 +29,45 @@ Integrantes: Sara Ramos · Juan José Baena · Estiven Ospina · Diego Juajibioy
 
 ## 3. Dominio de técnicas y modelos  *(≈2.5 min)*
 - **Preprocesamiento:** quitado de fondo **GrabCut/OTSU**, recorte 512×512, *resize* a **224×224**,
-  normalización `preprocess_input` y **aumentación** (volteo, rotación) solo en entrenamiento.
-- **Modelo: *transfer learning* con MobileNetV2** (ImageNet), base **congelada** como extractor de
-  características + cabeza `GAP → Dropout(0.3) → Dense(5, softmax)`.
+  normalización `preprocess_input` y **aumentación** (volteo, rotación, zoom, traslación, contraste)
+  solo en entrenamiento.
+- **Modelo: *transfer learning* con MobileNetV2** (ImageNet) + cabeza `GAP → Dropout(0.3) →
+  Dense(5, softmax)`.
 - **Por qué MobileNetV2:** ligero y pensado para ***edge*/móvil**, rinde bien con pocos datos.
-- **Entrenamiento:** Adam, *sparse categorical cross-entropy*, 12 épocas con *EarlyStopping*.
-- Saber explicar: qué es *transfer learning*, por qué se congela la base, qué hace el *dropout*.
+- **Entrenamiento en dos fases:** (1) base congelada, se entrena la cabeza (12 épocas);
+  (2) *fine-tuning* de las últimas 30 capas con *learning rate* bajo (8 épocas). Adam,
+  *cross-entropy*, **pesos por clase** (`class_weight`) y *EarlyStopping*.
+- Saber explicar: qué es *transfer learning*, por qué se congela y luego se afina la base, qué hacen
+  el *dropout* y los *class weights*.
 
 ## 4. Interpretación de métricas y resultados  *(≈2.5 min)*
 - Evaluamos en el **conjunto de prueba (15 %)**, nunca visto en entrenamiento.
 - Reportamos **accuracy, precision, recall, F1 por clase, matriz de confusión y AUC-ROC**.
 - **Resultados globales (test, 111 imágenes):** accuracy = **83.8 %**, F1 macro = **0.83**,
-  AUC-ROC macro = **0.95**.
-- **Por clase:** *sana* casi perfecta (F1 0.98), *antracnosis* con precisión 1.0 (F1 0.91),
-  *pudrición peduncular* F1 0.86, *moho negro* F1 0.79, y ***alternaria* la más débil** (F1 0.60,
-  recall 0.65).
+  AUC-ROC macro = **0.96**.
+- **Por clase:** *sana* casi perfecta (F1 0.97), *antracnosis* con precisión 1.0 (F1 0.91),
+  *pudrición peduncular* F1 0.89, *moho negro* F1 0.74, y ***alternaria* la más débil** (F1 0.65,
+  recall 0.71), aunque **mejoró** gracias a los pesos por clase.
 - Leer la **matriz de confusión:** la mayoría de errores caen en *alternaria*, que se confunde con
   enfermedades de apariencia similar y tiene pocas imágenes (soporte 17).
 - Relacionar el menor desempeño de *alternaria* con su **menor soporte** y el desbalance del
   *dataset*.
 
 ## 5. Limitaciones y posibles mejoras  *(≈1 min)*
-- *Dataset* pequeño y desbalanceado; base congelada.
-- Mejoras: más imágenes de clases minoritarias, **pesos por clase**, ***fine-tuning*** de las
-  últimas capas, validación en condiciones reales de empaque, y **despliegue en *edge*/móvil**.
+- *Dataset* pequeño y desbalanceado: lo **mitigamos** con aumentación, pesos por clase y
+  *fine-tuning*, pero eso no lo elimina (la aumentación no añade información nueva).
+- Mejoras futuras: **sumar imágenes reales nuevas** (etiquetar las fotos del equipo),
+  validación en condiciones reales de empaque y **despliegue en *edge*/móvil**.
 
 ## 6. Preguntas técnicas probables  *(preparación)*
 - *¿Por qué transfer learning y no una CNN desde cero?* → pocos datos; ImageNet aporta
   características generales y evita sobreajuste.
-- *¿Qué cambia si descongelan la base?* → *fine-tuning*: más capacidad pero riesgo de sobreajuste;
-  requiere *learning rate* bajo.
+- *¿Por qué hacen fine-tuning y cómo evitan sobreajuste?* → afinar las últimas capas sube el
+  desempeño; se usa *learning rate* bajo (1e-5), *dropout* y *EarlyStopping*.
 - *¿Cómo evitan fuga de datos?* → división estratificada por archivo, prueba aislada, aumentación
   solo en train.
-- *¿Cómo manejan el desbalance?* → estratificación; a futuro *class weights*.
+- *¿Cómo manejan el desbalance?* → estratificación 70/15/15 + **pesos por clase**
+  (`class_weight='balanced'`).
 - *¿Por qué 224×224?* → entrada nativa de MobileNetV2.
 - *¿Overfitting?* → *dropout*, aumentación y *EarlyStopping*; se ve en las curvas train/val.
 
@@ -69,10 +75,8 @@ Integrantes: Sara Ramos · Juan José Baena · Estiven Ospina · Diego Juajibioy
 | Bloque | Responsable sugerido |
 |---|---|
 | Problema y objetivos | Estiven |
-| Dataset y su construcción | Sara |
+| Dataset y su construcción | Santiago |
 | Preprocesamiento y segmentación | Diego |
 | Modelo y entrenamiento | Juan José |
 | Métricas, resultados y conclusiones | Santiago |
 
-> Ajusten el reparto según prefieran; lo importante es que **todos** puedan responder cualquier
-> pregunta técnica.
