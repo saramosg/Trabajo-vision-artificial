@@ -1,0 +1,39 @@
+{
+  "accuracy": 0.8378,
+  "f1_macro": 0.8274,
+  "auc_macro": 0.954,
+  "n_test": 111,
+  "por_clase": {
+    "alternaria": {
+      "precision": 0.55,
+      "recall": 0.647,
+      "f1": 0.595,
+      "soporte": 17
+    },
+    "antracnosis": {
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909,
+      "soporte": 12
+    },
+    "moho_negro": {
+      "precision": 0.759,
+      "recall": 0.815,
+      "f1": 0.786,
+      "soporte": 27
+    },
+    "pudricion_peduncular": {
+      "precision": 0.95,
+      "recall": 0.792,
+      "f1": 0.864,
+      "soporte": 24
+    },
+    "sana": {
+      "precision": 0.969,
+      "recall": 1.0,
+      "f1": 0.984,
+      "soporte": 31
+    }
+  },
+  "epocas_corridas": 12
+}
