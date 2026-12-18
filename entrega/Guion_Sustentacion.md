@@ -1,6 +1,6 @@
 # Guion de sustentación — Detección de fitopatógenos poscosecha en mango
 **Visión Artificial 2026-2 · Reto 2**
-Integrantes: Sara Ramos · Juan José Baena · Estiven Ospina · Diego Juajibioy · Santiago Giraldo
+Integrantes: Santiago Ramos · Juan José Baena · Estiven Ospina · Diego Juajibioy · Santiago Giraldo
 
 > Tiempo sugerido: 10–12 min + preguntas. Cada integrante domina su bloque, pero todos deben
 > poder responder sobre cualquier parte. Los puntos siguen la rúbrica de sustentación del checklist.
